@@ -1,0 +1,4 @@
+# Changes to the Semgrep scan and its ignore list need a code owner's review (IT-2193).
+/.github/workflows/semgrep.yml @MuratOzdemir-dev @yasincakirgithub
+/.semgrepignore @MuratOzdemir-dev @yasincakirgithub
+/.github/CODEOWNERS @MuratOzdemir-dev @yasincakirgithub
