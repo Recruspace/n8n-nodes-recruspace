@@ -59,13 +59,15 @@ jobs:
       # sweeps scan all fetched refs. A finding or scanner error fails the job.
       # The summary lists actionable metadata; secret values stay redacted. A
       # root .gitleaksignore (if present) is picked up automatically.
+      # --diff-merges=remerge: `git log` emits no diff for a merge commit, so a secret
+      # added while resolving a conflict would be missed. remerge shows only the resolution.
       - name: Scan for secrets
         run: |
           set -uo pipefail
           set +e  # GitHub runs bash -e; keep going past a gitleaks finding to reach the summary
           mkdir -p gitleaks-results
           report="gitleaks-results/gitleaks.json"
-          log_opts="--full-history --diff-filter=tuxdb"
+          log_opts="--full-history --diff-filter=tuxdb --diff-merges=remerge"
           if [[ "${GITHUB_EVENT_NAME}" == "schedule" || "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
             log_opts="${log_opts} --all"
           fi
