@@ -8,6 +8,8 @@ on:
 
 jobs:
   build:
+    # Required check: the name must not change.
+    name: Code quality
     runs-on: ubuntu-latest
 
     steps:
